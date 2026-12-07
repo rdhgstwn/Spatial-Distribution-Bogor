@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this software or GEE application, please cite the accompanying journal article."
+type: software
+title: "Spatial Distribution Analysis of Bogor City (2004, 2014, 2024) - Google Earth Engine App"
+authors:
+  - family-names: Gustiawan
+    given-names: Ridho
+    affiliation: "Universitas Ibn Khaldun Bogor"
+repository-code: "https://github.com/rdhgstwn/Spatial-Distribution-Bogor"
+url: "https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024"
+license: MIT
+keywords:
+  - google-earth-engine
+  - remote-sensing
+  - land-use-change
+  - land-surface-temperature
+  - temperature-humidity-index
+  - urban-heat-island
+  - bogor-city
+  - random-forest
+preferred-citation:
+  type: article
+  title: "Spatial Distribution Analysis of Land Use, Land Surface Temperature, and Temperature-Humidity Index in Bogor City in 2004, 2014, and 2024"
+  authors:
+    - family-names: Gustiawan
+      given-names: Ridho
+      affiliation: "Universitas Ibn Khaldun Bogor"
+    - family-names: Hermawan
+      given-names: Erwin
+      affiliation: "Universitas Ibn Khaldun Bogor"
+    - family-names: Kamilah
+      given-names: Nurul
+      affiliation: "Universitas Ibn Khaldun Bogor"
+    - family-names: Primasari
+      given-names: Dewi
+      affiliation: "Universitas Ibn Khaldun Bogor"
+  journal: "Jurnal Penelitian Geografi"
+  volume: 13
+  issue: 2
+  start: 187
+  end: 206
+  year: 2025
+  month: 9
+  doi: "10.23960/jpg.v13.i2.33610"
+  issn: "2746-248X"
+  url: "https://jpips.fkip.unila.ac.id/index.php/jpg/article/view/21"

@@ -1,27 +1,122 @@
-# Analysis of Spatial Distribution Patterns in Bogor City (2004, 2014, 2024) 🌍🌡️
+# Spatial Distribution Analysis of Bogor City (2004, 2014, 2024)
 
-Aplikasi WebGIS interaktif berbasis **Google Earth Engine (GEE)** sebagai lampiran visualisasi data spasial untuk publikasi ilmiah mengenai dinamika iklim mikro dan penggunaan lahan di Kota Bogor.
+[![GEE App](https://img.shields.io/badge/GEE%20App-Live%20Demo-1a73e8?logo=googleearthengine&logoColor=white)](https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024)
+[![DOI](https://img.shields.io/badge/DOI-10.23960%2Fjpg.v13.i2.33610-0055ff)](https://doi.org/10.23960/jpg.v13.i2.33610)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## 🔗 Tautan Publikasi Jurnal
-Algoritma, metodologi, dan hasil analisis dalam repositori ini merujuk secara resmi pada publikasi berikut:
-> **Analisis Pola Distribusi Spasial Perubahan Penggunaan Lahan, Land Surface Temperature, dan Temperature Humidity Indek di Kota Bogor Tahun 2004, 2014, 2024**  
-> Peneliti: Ridho Gustiawan (Universitas Ibn Khaldun Bogor)  
-> **[Baca Jurnal Lengkap di Sini](https://jpips.fkip.unila.ac.id/index.php/jpg/article/view/21)**
+Interactive **Google Earth Engine (GEE)** WebGIS application accompanying the published study on land use change, Land Surface Temperature (LST), and Temperature-Humidity Index (THI) dynamics in Bogor City across 2004, 2014, and 2024.
 
-## 🚀 Akses Aplikasi (GEE Apps)
-Visualisasi interaktif dari penelitian ini dapat diakses secara publik melalui:
-**https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024**
+## Live Application
 
-## 📊 Abstrak & Konteks Riset
-* **Konteks:** Pertumbuhan penduduk dan urbanisasi pesat di Kota Bogor mendorong perluasan permukiman secara masif, mengurangi lahan pertanian dan tutupan vegetasi.
-* **Masalah:** Penurunan vegetasi (NDVI) memicu turunnya kelembapan (RH) dan naiknya suhu permukaan (LST). Hal ini berujung pada tingginya indeks ketidaknyamanan termal (THI) serta memicu risiko *Urban Heat Island* (UHI).
-* **Metode:** Menggunakan penginderaan jauh berbasis Google Earth Engine (GEE) dan *machine learning* Random Forest (RF) yang terbukti memiliki akurasi sangat tinggi (89,53%) dibandingkan SVM (74,07%).
-* **Tujuan:** Memetakan dinamika jangka panjang untuk mengungkap distribusi spasial alih fungsi lahan dan kenaikan suhu, sebagai dasar strategi mitigasi iklim kota.
+Explore the interactive maps, class area charts, and multi-year trends directly in your browser:
 
-## 🔬 Formulasi Algoritma
-Penelitian ini menggunakan formulasi ekstraksi nilai dari citra Landsat (5, 8, dan 9):
-1. **LST** = `(K2 / ln(K1 / L + 1)) - 273.15`
-2. **NDVI** = `(NIR - Red) / (NIR + Red)`
-3. **Suhu Udara (Ta)** = `2.5701 + (0.9147 × LST) - (0.0047 × DEM)`
-4. **Kelembapan (RH)** = `112.4677 - (1.3478 × LST) + (23.1877 × NDVI)`
-5. **THI** = `Ta - ((0.55 - 0.0055 × RH) × (Ta - 14.5))`
+**[Open the Bogor City Spatial Distribution GEE App](https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024)**
+
+![Bogor City 2024 Land Use Map and Area Distribution Dashboard](assets/preview.png)
+
+## Published Journal Article
+
+This repository provides the visualization source code for the following peer-reviewed paper:
+
+> **Spatial Distribution Analysis of Land Use, Land Surface Temperature, and Temperature-Humidity Index in Bogor City in 2004, 2014, and 2024**  
+> Ridho Gustiawan, Erwin Hermawan, Nurul Kamilah, Dewi Primasari  
+> *Jurnal Penelitian Geografi (JPG)*, Vol. 13, No. 2, pp. 187-206, September 2025  
+> DOI: [10.23960/jpg.v13.i2.33610](https://doi.org/10.23960/jpg.v13.i2.33610) | [Journal Page](https://jpips.fkip.unila.ac.id/index.php/jpg/article/view/21)
+
+## Research Summary & Key Findings
+
+Urban growth in Bogor City between 2004 and 2024 replaced agricultural fields and vegetation with built-up areas, raising surface heat and lowering thermal comfort:
+
+- **Land Use Classification:** Random Forest (RF) achieved **89.53%** accuracy compared to Support Vector Machine (SVM) at **74.07%**.
+- **Built-up Expansion:** Built-up land grew by **2,074 ha**, rising from **4,371 ha** (2004) to **6,445 ha** (2024).
+- **Surface Warming:** Mean Land Surface Temperature (LST) rose from **26.16°C** to **27.13°C**.
+- **Thermal Comfort Shift:** Mean Temperature-Humidity Index (THI) rose from **24.30** to **24.90**, indicating expanding Urban Heat Island (UHI) pressure and a stronger need for green open space planning.
+
+## Repository Scope & Features
+
+[`Spatial-Distribution-Bogor.js`](Spatial-Distribution-Bogor.js) contains the **GEE web application interface and on-demand Landsat trend computation**. Pre-classified land use maps (from the Random Forest pipeline) and zonal parameter layers load from GEE FeatureCollection assets rather than running model training inside the browser UI.
+
+Core capabilities in the app:
+
+- **Multi-temporal Spatial Viewer:** Switch between **2004**, **2014**, and **2024** across six spatial parameters clipped to the Bogor City administrative boundary.
+- **Interactive Area Charts:** Generates column charts showing area distribution in hectares (`Luas_Ha`) per class.
+- **On-Demand Historical Trend (2004-2024):** Computes mean parameter trends from raw Landsat 5, 8, and 9 imagery combined with SRTM DEM for LST, NDVI, Ta, RH, and THI.
+- **Bilingual UI (EN / ID):** Instant language switcher covering menus, legends, charts, and methodology notes.
+
+### Spatial Parameters
+
+| Parameter | Years | Classes / Range | Chart Property |
+| :--- | :--- | :--- | :--- |
+| Land Use | 2004, 2014, 2024 | Water Body, Built-up Area, Plantation, Paddy Field, Forest, Open Land, Shrub | `Nama_kelas` |
+| Land Surface Temperature (LST) | 2004, 2014, 2024 | `< 24°C`, `24-26°C`, `26-28°C`, `28-30°C`, `> 30°C` | `Suhu_°C` |
+| Air Temperature (Ta) | 2004, 2014, 2024 | `< 22°C`, `22-24°C`, `24-26°C`, `26-28°C`, `28-30°C`, `> 30°C` | `Suhu_°C` |
+| Relative Humidity (RH) | 2004, 2014, 2024 | `< 20%`, `20-40%`, `40-60%`, `73-80%`, `> 80%` | `Persen` |
+| Temperature-Humidity Index (THI) | 2004, 2014, 2024 | Uncomfortable (Cold), Comfortable, Moderately Comfortable, Uncomfortable (Hot) | `THI` |
+| Normalized Difference Vegetation Index (NDVI) | 2004, 2014, 2024 | Sparse Vegetation, Moderate Vegetation, Dense Vegetation | `NDVI` |
+
+## Data Sources & Algorithm Formulas
+
+The on-demand historical trend module queries Google Earth Engine public collections:
+
+- **2004:** `LANDSAT/LT05/C02/T1` (bands `B6`, `B3`, `B4`; `CLOUD_COVER < 10%`)
+- **2014:** `LANDSAT/LC08/C02/T1` (bands `B10`, `B4`, `B5`; `CLOUD_COVER < 25%`)
+- **2024:** `LANDSAT/LC09/C02/T1` (bands `B10`, `B4`, `B5`; `CLOUD_COVER < 10%`)
+- **Elevation:** `USGS/SRTMGL1_003` (30 m resolution)
+
+Parameter extraction formulas:
+
+1. **LST (°C):** `LST = (K2 / ln(K1 / L + 1)) - 273.15`
+2. **NDVI:** `NDVI = (NIR - Red) / (NIR + Red)`
+3. **Air Temperature (°C):** `Ta = 2.5701 + (0.9147 * LST) - (0.0047 * DEM)`
+4. **Relative Humidity (%):** `RH = 112.4677 - (1.3478 * LST) + (23.1877 * NDVI)`
+5. **THI:** `THI = Ta - ((0.55 - 0.0055 * RH) * (Ta - 14.5))`
+
+## Running in Google Earth Engine
+
+1. Open the [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
+2. Create a new script and paste the contents of [`Spatial-Distribution-Bogor.js`](Spatial-Distribution-Bogor.js).
+3. Click **Run** to launch the interactive interface in the map viewport.
+
+> **Note on GEE Assets:** The script references 19 FeatureCollection assets under `projects/ee-rdhgstwnn18/assets/Spatial-Distribution-Bogor/` (the Bogor City boundary plus 6 parameters across 3 years). If you adapt this script for another study area, replace the paths in `ROI` and `DATA_DICT` with your own FeatureCollection assets containing `gridcode`, `Luas_Ha`, and the class label property listed in the table above.
+
+## Repository Structure
+
+```text
+.
+├── Spatial-Distribution-Bogor.js   # Google Earth Engine App source code
+├── assets/
+│   └── preview.png                 # GEE App interface screenshot
+├── CITATION.cff                    # Machine-readable citation metadata
+├── LICENSE                         # MIT License for source code
+├── README.md                       # Project documentation
+└── .gitignore                      # Git ignore rules
+```
+
+## Citation
+
+If you use this application or code in your research, cite the published article:
+
+**APA:**
+
+> Gustiawan, R., Hermawan, E., Kamilah, N., & Primasari, D. (2025). Spatial Distribution Analysis of Land Use, Land Surface Temperature, and Temperature-Humidity Index in Bogor City in 2004, 2014, and 2024. *Jurnal Penelitian Geografi*, 13(2), 187-206. https://doi.org/10.23960/jpg.v13.i2.33610
+
+**BibTeX:**
+
+```bibtex
+@article{gustiawan2025bogor,
+  author  = {Gustiawan, Ridho and Hermawan, Erwin and Kamilah, Nurul and Primasari, Dewi},
+  title   = {Spatial Distribution Analysis of Land Use, Land Surface Temperature, and Temperature-Humidity Index in Bogor City in 2004, 2014, and 2024},
+  journal = {Jurnal Penelitian Geografi},
+  year    = {2025},
+  month   = sep,
+  volume  = {13},
+  number  = {2},
+  pages   = {187--206},
+  doi     = {10.23960/jpg.v13.i2.33610},
+  url     = {https://jpips.fkip.unila.ac.id/index.php/jpg/article/view/21}
+}
+```
+
+## License
+
+The source code in this repository is released under the [MIT License](LICENSE). The accompanying journal article is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

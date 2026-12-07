@@ -7,8 +7,11 @@ var ROI = ee.FeatureCollection("projects/ee-rdhgstwnn18/assets/Spatial-Distribut
 // ======================================================================
 // MULTILANGUAGE DICTIONARY (TXT) & DATA DICTIONARY
 // ======================================================================
-var LANG = 'ID'; 
+var LANG = 'EN';
 var langElems = [];
+var lastRendered = { year: null, paramKey: null };
+var activeTrendBtn = null;
+var activeTrendHint = null;
 
 var TXT = {
   EN: {
@@ -19,12 +22,14 @@ var TXT = {
     btnRun: '▶ RENDER MAP & CHARTS',
     hintRun: '*System automatically fetches SHP data & processes charts.',
     dashTitle: 'ANALYSIS RESULT',
+    dashPrefix: 'ANALYSIS',
     lblLegend: 'CLASS LEGEND:',
     chartLoading: '⏳ Calculating charts...',
     chartTitle: 'Area Distribution (Ha) - ',
     hAxisClass: 'Class',
     vAxisHa: 'Area (Hectares)',
     btnTrend: '📈 Calculate Trend (2004-2024)',
+    trendLoading: '⏳ Processing raw Landsat imagery, please wait...',
     hintTrend: '*Note: Requires extra computing time to process raw Landsat imagery.',
     trendTitle: 'Historical Mean Trend (2004 - 2024)',
     hAxisYear: 'Year',
@@ -34,7 +39,7 @@ var TXT = {
     btnDash: '📊 DASHBOARD',
     
     // Modal Info Text
-    modalTitle: 'ANALYSIS OF SPATIAL DISTRIBUTION PATTERNS OF LAND USE CHANGE, LAND SURFACE TEMPERATURE, AND TEMPERATURE HUMIDITY INDEX IN BOGOR CITY (2004, 2014, 2024)',
+    modalTitle: 'SPATIAL DISTRIBUTION ANALYSIS OF LAND USE, LAND SURFACE TEMPERATURE, AND TEMPERATURE-HUMIDITY INDEX IN BOGOR CITY (2004, 2014, 2024)',
     modP1: '• Context: Rapid population growth and urbanization in Bogor City drive significant residential expansion, reducing agricultural land and vegetation cover.',
     modP2: '• Problem: The decline in vegetation decreases Relative Humidity (RH) and increases Land Surface Temperature (LST). This condition leads to a higher Temperature Humidity Index (THI), triggering Urban Heat Island (UHI) risks.',
     modP3: '• Method: Utilizing Google Earth Engine (GEE) and the Random Forest (RF) machine learning algorithm. RF has proven to be highly accurate (89.53%) compared to SVM (74.07%).',
@@ -45,7 +50,7 @@ var TXT = {
     modForm4: '4. Humidity (RH) = 112.4677 - (1.3478 × LST) + (23.1877 × NDVI)',
     modForm5: '5. THI = Ta - ((0.55 - 0.0055 × RH) × (Ta - 14.5))',
     modP4: '• Objective: To map long-term spatial dynamics to uncover the distribution of land conversion and temperature rise as a basis for climate mitigation strategies.',
-    modSource: '🔗 Read My Published Journal',
+    modSource: '🔗 Read Published Journal (JPG Vol. 13 No. 2, 2025)',
     modFooter1: 'Researcher: RIDHO GUSTIAWAN - 201106040785',
     modFooter2: 'Geospatial Info. Technology | Universitas Ibn Khaldun'
   },
@@ -57,12 +62,14 @@ var TXT = {
     btnRun: '▶ TAMPILKAN PETA & GRAFIK',
     hintRun: '*Sistem otomatis mengambil data SHP & memproses grafik.',
     dashTitle: 'HASIL ANALISIS',
+    dashPrefix: 'ANALISIS',
     lblLegend: 'LEGENDA KELAS:',
     chartLoading: '⏳ Sedang menghitung grafik...',
     chartTitle: 'Distribusi Area (Ha) - ',
     hAxisClass: 'Kelas',
     vAxisHa: 'Luas (Hektar)',
     btnTrend: '📈 Hitung Tren Rerata (2004-2024)',
+    trendLoading: '⏳ Memproses komputasi citra satelit, mohon tunggu...',
     hintTrend: '*Catatan: Membutuhkan waktu komputasi ekstra untuk memproses citra mentah Landsat.',
     trendTitle: 'Tren Rerata Historis (2004 - 2024)',
     hAxisYear: 'Tahun',
@@ -72,7 +79,7 @@ var TXT = {
     btnDash: '📊 DASHBOARD',
     
     // Modal Info Text
-    modalTitle: 'ANALISIS POLA DISTRIBUSI SPASIAL PERUBAHAN PENGGUNAAN LAHAN, LAND SURFACE TEMPERATURE DAN TEMPERATURE HUMIDITY INDEK DI KOTA BOGOR TAHUN 2004, 2014, 2024',
+    modalTitle: 'ANALISIS POLA DISTRIBUSI SPASIAL PERUBAHAN PENGGUNAAN LAHAN, LAND SURFACE TEMPERATURE, DAN TEMPERATURE-HUMIDITY INDEX DI KOTA BOGOR TAHUN 2004, 2014, 2024',
     modP1: '• Konteks: Pertumbuhan penduduk dan urbanisasi pesat di Kota Bogor mendorong perluasan permukiman secara masif, yang berakibat pada berkurangnya lahan pertanian dan tutupan vegetasi.',
     modP2: '• Masalah: Penurunan vegetasi (NDVI) memicu turunnya kelembapan (RH) dan naiknya suhu permukaan (LST). Hal ini berujung pada tingginya indeks ketidaknyamanan termal (THI) serta memicu risiko Urban Heat Island (UHI).',
     modP3: '• Metode: Menggunakan penginderaan jauh berbasis Google Earth Engine (GEE) dan machine learning Random Forest (RF) yang terbukti memiliki akurasi sangat tinggi (89,53%) dibandingkan SVM (74,07%).',
@@ -83,7 +90,7 @@ var TXT = {
     modForm4: '4. Kelembapan (RH) = 112.4677 - (1.3478 × LST) + (23.1877 × NDVI)',
     modForm5: '5. THI = Ta - ((0.55 - 0.0055 × RH) × (Ta - 14.5))',
     modP4: '• Tujuan: Memetakan dinamika jangka panjang untuk mengungkap distribusi spasial alih fungsi lahan dan kenaikan suhu, sebagai dasar strategi mitigasi iklim kota.',
-    modSource: '🔗 Baca Jurnal Publikasi Saya',
+    modSource: '🔗 Baca Jurnal Publikasi (JPG Vol. 13 No. 2, 2025)',
     modFooter1: 'Peneliti: RIDHO GUSTIAWAN - 201106040785',
     modFooter2: 'Geospatial Information Technology | Universitas Ibn Khaldun Bogor'
   }
@@ -113,7 +120,7 @@ var DATA_DICT = {
     en_key: 'Relative Humidity (RH)',
     assets: { '2004': "projects/ee-rdhgstwnn18/assets/Spatial-Distribution-Bogor/Rh_Kota_Bogor_2004", '2014': "projects/ee-rdhgstwnn18/assets/Spatial-Distribution-Bogor/Rh_Kota_Bogor_2014", '2024': "projects/ee-rdhgstwnn18/assets/Spatial-Distribution-Bogor/Rh_Kota_Bogor_2024" },
     xProp: 'Persen', min: 1, max: 5, palette: ['A52A2A', 'FFFFFF', '90EE90', '008000', '006400'],
-    classes: { ID: ['< 20%', '20% - 40%', '40% - 60%', '74% - 80%', '> 80%'], EN: ['< 20%', '20% - 40%', '40% - 60%', '74% - 80%', '> 80%'] }
+    classes: { ID: ['< 20%', '20% - 40%', '40% - 60%', '73% - 80%', '> 80%'], EN: ['< 20%', '20% - 40%', '40% - 60%', '73% - 80%', '> 80%'] }
   },
   'Temperature Humidity Index (THI)': {
     en_key: 'Temperature Humidity Index (THI)',
@@ -167,9 +174,6 @@ mainMap.style().set({ cursor:'crosshair' });
 mainMap.setOptions('HYBRID');
 mainMap.setCenter(106.7955, -6.5950, 12);
 
-var empty = ee.Image().byte();
-
-
 var panelStyle = { position: 'top-left', width: '310px', maxHeight: '75%', padding: '12px', backgroundColor: 'rgba(255,255,255,0.96)', border: '1px solid #999', shown: true };
 var leftPanel = ui.Panel({ layout: ui.Panel.Layout.flow('vertical'), style: panelStyle });
 
@@ -219,8 +223,8 @@ infoModal.add(lblD('modForm5', '10px', '#444', false, 'left', {fontFamily: 'mono
 
 infoModal.add(lblD('modP4', '11px', '#333', false, 'justify'));
 
-// Link Jurnal Clickable
-var sourceLink = ui.Label(TXT[LANG].modSource, { fontSize: '11px', color: '#0055ff', fontWeight: 'bold', margin: '8px 0', textDecoration: 'underline'}, 'https://jpips.fkip.unila.ac.id/index.php/jpg/article/view/21');
+// Link Jurnal Clickable (DOI)
+var sourceLink = ui.Label(TXT[LANG].modSource, { fontSize: '11px', color: '#0055ff', fontWeight: 'bold', margin: '8px 0', textDecoration: 'underline'}, 'https://doi.org/10.23960/jpg.v13.i2.33610');
 langElems.push({id: 'modSource', type: 'label', w: sourceLink});
 infoModal.add(sourceLink);
 
@@ -262,7 +266,7 @@ var selParam = selBox(paramKeysID, paramKeysID[0]); // Default awal otomatis ter
 leftPanel.add(selParam);
 
 leftPanel.add(sep());
-var btnRender = T('btnRun', 'button', ui.Button({ label: TXT[LANG].btnRun, style: { stretch: 'horizontal', fontWeight: 'bold', backgroundColor: '#0055ff', color: '#000' }, onClick: runDashboard }));
+var btnRender = T('btnRun', 'button', ui.Button({ label: TXT[LANG].btnRun, style: { stretch: 'horizontal', fontWeight: 'bold', color: '#121481' }, onClick: runDashboard }));
 leftPanel.add(btnRender);
 leftPanel.add(lblD('hintRun', '9px', '#666', false));
 
@@ -282,9 +286,22 @@ rightPanel.add(sep());
 var chartContainer = ui.Panel({ layout: ui.Panel.Layout.flow('vertical'), style: { margin:'0', backgroundColor:'00000000' } });
 rightPanel.add(chartContainer);
 
+var trendContainer = ui.Panel({ layout: ui.Panel.Layout.flow('vertical'), style: { margin:'0', backgroundColor:'00000000' } });
+rightPanel.add(trendContainer);
+
 // ======================================================================
 // FUNGSI TRANSLASI BILINGUAL
 // ======================================================================
+function renderLegend(config) {
+  legendContainer.clear();
+  var activeClasses = config.classes[LANG];
+  for (var i = 0; i < activeClasses.length; i++) {
+    var colorBox = ui.Label({ style: { backgroundColor: '#' + config.palette[i], padding: '8px', margin: '2px 8px 2px 0' } });
+    var desc = ui.Label({ value: activeClasses[i], style: { fontSize: '11px', margin: '2px 0' } });
+    legendContainer.add(ui.Panel([colorBox, desc], ui.Panel.Layout.flow('horizontal'), {backgroundColor:'00000000', margin:'2px 0'}));
+  }
+}
+
 function switchLang(l) {
   LANG = l;
   btnLangEN.style().set('fontWeight', l === 'EN' ? 'bold' : 'normal');
@@ -296,10 +313,21 @@ function switchLang(l) {
     else if (e.type === 'button') { e.w.setLabel(text); } 
   });
 
-  var currentValIdx = l === 'EN' ? paramKeysID.indexOf(selParam.getValue()) : paramKeysEN.indexOf(selParam.getValue());
-  if(currentValIdx === -1) currentValIdx = 0; 
+  var currentVal = selParam.getValue();
+  var currentValIdx = paramKeysID.indexOf(currentVal);
+  if (currentValIdx === -1) { currentValIdx = paramKeysEN.indexOf(currentVal); }
+  if (currentValIdx === -1) { currentValIdx = 0; }
   selParam.items().reset(l === 'EN' ? paramKeysEN : paramKeysID);
   selParam.setValue(l === 'EN' ? paramKeysEN[currentValIdx] : paramKeysID[currentValIdx]);
+
+  if (lastRendered.paramKey) {
+    var renderedConfig = DATA_DICT[lastRendered.paramKey];
+    var renderedName = LANG === 'EN' ? renderedConfig.en_key : lastRendered.paramKey;
+    dashTitle.setValue(TXT[LANG].dashPrefix + ' ' + lastRendered.year + ' | ' + renderedName.toUpperCase());
+    renderLegend(renderedConfig);
+  }
+  if (activeTrendBtn) { activeTrendBtn.setLabel(TXT[LANG].btnTrend); }
+  if (activeTrendHint) { activeTrendHint.setValue(TXT[LANG].hintTrend); }
 }
 
 // ======================================================================
@@ -320,11 +348,15 @@ function runDashboard() {
   var paramKey = paramKeysID.indexOf(selectedKey) !== -1 ? selectedKey : paramKeysID[paramKeysEN.indexOf(selectedKey)];
   var config = DATA_DICT[paramKey];
   var displayName = LANG === 'EN' ? config.en_key : paramKey;
+  lastRendered = { year: year, paramKey: paramKey };
+  activeTrendBtn = null;
+  activeTrendHint = null;
   
-  dashTitle.setValue('ANALYSIS ' + year + ' | ' + displayName.toUpperCase());
+  dashTitle.setValue(TXT[LANG].dashPrefix + ' ' + year + ' | ' + displayName.toUpperCase());
   legendContainer.clear();
   chartContainer.clear();
-  chartContainer.add(lblRaw('⏳ ' + TXT[LANG].chartLoading, '11px', '#666', false));
+  trendContainer.clear();
+  chartContainer.add(lblRaw(TXT[LANG].chartLoading, '11px', '#666', false));
 
   // 1. Render Peta
   var assetId = config.assets[year];
@@ -336,12 +368,7 @@ function runDashboard() {
   mainMap.addLayer(img, vis, displayName + ' ' + year);
   
   // 2. Render Legenda
-  var activeClasses = config.classes[LANG];
-  for (var i = 0; i < activeClasses.length; i++) {
-    var colorBox = ui.Label({ style: { backgroundColor: '#' + config.palette[i], padding: '8px', margin: '2px 8px 2px 0' } });
-    var desc = ui.Label({ value: activeClasses[i], style: { fontSize: '11px', margin: '2px 0' } });
-    legendContainer.add(ui.Panel([colorBox, desc], ui.Panel.Layout.flow('horizontal'), {backgroundColor:'00000000', margin:'2px 0'}));
-  }
+  renderLegend(config);
 
   // 3. Render Bar Chart
   var roundedFC = roundFeatureCollection(fc);
@@ -361,14 +388,15 @@ function runDashboard() {
   
   // 4. Khusus Trend LST/THI/dsb
   if (paramKey !== 'Penggunaan Lahan') {
-    chartContainer.add(sep());
-    var btnTrend = ui.Button({
+    trendContainer.add(sep());
+    activeTrendBtn = ui.Button({
       label: TXT[LANG].btnTrend,
       style: { stretch: 'horizontal', fontSize: '11px', color: '#121481', fontWeight: 'bold' },
-      onClick: function() { loadTrendChart(paramKey, displayName); }
+      onClick: function() { loadTrendChart(paramKey); }
     });
-    chartContainer.add(btnTrend);
-    chartContainer.add(lblD('hintTrend', '9px', '#888', false));
+    activeTrendHint = lblRaw(TXT[LANG].hintTrend, '9px', '#888', false);
+    trendContainer.add(activeTrendBtn);
+    trendContainer.add(activeTrendHint);
   }
 
   leftPanel.style().set('shown', false);
@@ -378,10 +406,9 @@ function runDashboard() {
 // ======================================================================
 // LOGIKA KOMPUTASI LANDSAT UNTUK GRAFIK TREN (LAZY LOADING)
 // ======================================================================
-function processLandsat(collectionId, bands, dateRange, cloudCover, year) {
+function processLandsat(collectionId, bands, dateRange, cloudCover) {
   var landsat = ee.ImageCollection(collectionId).filterBounds(ROI).filterDate(dateRange[0], dateRange[1]).filter(ee.Filter.lt('CLOUD_COVER', cloudCover)).select(bands);
   var landsat_metadata = landsat.first();
-  if (!landsat_metadata) return null;
 
   var AL = ee.Number(landsat_metadata.get('RADIANCE_ADD_BAND_' + bands[0].slice(1)));
   var ML = ee.Number(landsat_metadata.get('RADIANCE_MULT_BAND_' + bands[0].slice(1)));
@@ -411,13 +438,16 @@ function processLandsat(collectionId, bands, dateRange, cloudCover, year) {
   };
 }
 
-function loadTrendChart(paramKey, displayName) {
-  var panelIndex = chartContainer.widgets().length() - 2; 
-  chartContainer.widgets().set(panelIndex, lblRaw('⏳ Memproses komputasi citra satelit, mohon tunggu...', '11px', '#cc0000', true));
+function loadTrendChart(paramKey) {
+  activeTrendBtn = null;
+  activeTrendHint = null;
+  trendContainer.clear();
+  trendContainer.add(sep());
+  trendContainer.add(lblRaw(TXT[LANG].trendLoading, '11px', '#cc0000', true));
 
-  var data_2004 = processLandsat('LANDSAT/LT05/C02/T1', ['B6', 'B3', 'B4'], ['2004-01-01', '2004-12-31'], 10, '2004');
-  var data_2014 = processLandsat('LANDSAT/LC08/C02/T1', ['B10', 'B4', 'B5'], ['2014-01-01', '2014-12-31'], 25, '2014');
-  var data_2024 = processLandsat('LANDSAT/LC09/C02/T1', ['B10', 'B4', 'B5'], ['2024-01-01', '2024-12-31'], 10, '2024');
+  var data_2004 = processLandsat('LANDSAT/LT05/C02/T1', ['B6', 'B3', 'B4'], ['2004-01-01', '2004-12-31'], 10);
+  var data_2014 = processLandsat('LANDSAT/LC08/C02/T1', ['B10', 'B4', 'B5'], ['2014-01-01', '2014-12-31'], 25);
+  var data_2024 = processLandsat('LANDSAT/LC09/C02/T1', ['B10', 'B4', 'B5'], ['2024-01-01', '2024-12-31'], 10);
 
   var chart = ui.Chart.array.values({
     array: ee.Array([data_2004[paramKey], data_2014[paramKey], data_2024[paramKey]]), axis: 0, xLabels: ['2004', '2014', '2024']
@@ -427,8 +457,10 @@ function loadTrendChart(paramKey, displayName) {
   });
   chart.style().set({stretch: 'horizontal', height: '180px', margin: '10px 0'});
   
-  chartContainer.widgets().set(panelIndex, chart);
+  trendContainer.clear();
+  trendContainer.add(sep());
+  trendContainer.add(chart);
 }
 
-// Inisialisasi awal ke Bahasa Indonesia
+// Initialize default language to English
 switchLang('EN');

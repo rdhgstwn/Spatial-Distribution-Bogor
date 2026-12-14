@@ -1,16 +1,17 @@
 # Spatial Distribution Analysis of Bogor City (2004, 2014, 2024)
 
-[![GEE App](https://img.shields.io/badge/GEE%20App-Live%20Demo-1a73e8?logo=googleearthengine&logoColor=white)](https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024)
-[![DOI](https://img.shields.io/badge/DOI-10.23960%2Fjpg.v13.i2.33610-0055ff)](https://doi.org/10.23960/jpg.v13.i2.33610)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+<p>
+  <img src="https://img.shields.io/badge/Google_Earth_Engine-4285F4?style=flat&logo=googleearthengine&logoColor=FFFFFF" alt="Google Earth Engine" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=1D1D1F" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Landsat_5_%7C_8_%7C_9-047857?style=flat" alt="Landsat 5 8 9" />
+  <a href="https://doi.org/10.23960/jpg.v13.i2.33610"><img src="https://img.shields.io/badge/DOI-10.23960%2Fjpg.v13.i2.33610-1D4ED8?style=flat" alt="DOI 10.23960/jpg.v13.i2.33610" /></a>
+  <img src="https://img.shields.io/badge/Bilingual-EN_%2F_ID-B45309?style=flat" alt="Bilingual EN/ID" />
+  <img src="https://img.shields.io/badge/License-MIT-334155?style=flat" alt="MIT License" />
+</p>
 
-Interactive **Google Earth Engine (GEE)** WebGIS application accompanying the published study on land use change, Land Surface Temperature (LST), and Temperature-Humidity Index (THI) dynamics in Bogor City across 2004, 2014, and 2024.
+Interactive **Google Earth Engine (GEE)** WebGIS application accompanying the peer-reviewed study on land use change, Land Surface Temperature (LST), Air Temperature (Ta), Relative Humidity (RH), Temperature-Humidity Index (THI), and NDVI dynamics in Bogor City across **2004**, **2014**, and **2024**.
 
-## Live Application
-
-Explore the interactive maps, class area charts, and multi-year trends directly in your browser:
-
-**[Open the Bogor City Spatial Distribution GEE App](https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024)**
+**[Open Live GEE App](https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024)** · **[Read Journal Paper (DOI)](https://doi.org/10.23960/jpg.v13.i2.33610)** · **[Portfolio (rdhgstwn.vercel.app)](https://rdhgstwn.vercel.app)**
 
 ![Bogor City 2024 Land Use Map and Area Distribution Dashboard](assets/preview.png)
 
@@ -38,10 +39,10 @@ Urban growth in Bogor City between 2004 and 2024 replaced agricultural fields an
 
 Core capabilities in the app:
 
-- **Multi-temporal Spatial Viewer:** Switch between **2004**, **2014**, and **2024** across six spatial parameters clipped to the Bogor City administrative boundary.
+- **Multi-temporal Spatial Viewer:** Switch between **2004**, **2014**, and **2024** across six spatial parameters clipped to the Bogor City administrative boundary, with live layer opacity control and automatic 2024 Land Use rendering on startup.
 - **Interactive Area Charts:** Generates column charts showing area distribution in hectares (`Luas_Ha`) per class.
-- **On-Demand Historical Trend (2004-2024):** Computes mean parameter trends from raw Landsat 5, 8, and 9 imagery combined with SRTM DEM for LST, NDVI, Ta, RH, and THI.
-- **Bilingual UI (EN / ID):** Instant language switcher covering menus, legends, charts, and methodology notes.
+- **On-Demand Historical Trend (2004–2024):** Computes mean parameter trends directly from Landsat 5, 8, and 9 imagery combined with SRTM DEM for LST, NDVI, Ta, RH, and THI.
+- **Bilingual Graphite Pro UI (`EN` / `ID`):** Unified three-pane card workspace with an embedded publication methodology modal and DOI reference link.
 
 ### Spatial Parameters
 

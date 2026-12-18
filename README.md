@@ -11,7 +11,7 @@
 
 Interactive **Google Earth Engine (GEE)** WebGIS application accompanying the peer-reviewed study on land use change, Land Surface Temperature (LST), Air Temperature (Ta), Relative Humidity (RH), Temperature-Humidity Index (THI), and NDVI dynamics in Bogor City across **2004**, **2014**, and **2024**.
 
-**[Open Live GEE App](https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024)** · **[Read Journal Paper (DOI)](https://doi.org/10.23960/jpg.v13.i2.33610)** · **[Portfolio (rdhgstwn.vercel.app)](https://rdhgstwn.vercel.app)**
+**[Open Live GEE App](https://ee-rdhgstwnn18.projects.earthengine.app/view/perubahan-land-use-lst-dan-thi-kota-bogor-2014-2014-2024)** · **[Read Journal Paper (DOI)](https://doi.org/10.23960/jpg.v13.i2.33610)** · **[Portfolio (rdhgstwn.my.id)](https://rdhgstwn.my.id)**
 
 ![Bogor City 2024 Land Use Map and Area Distribution Dashboard](assets/preview.png)
 

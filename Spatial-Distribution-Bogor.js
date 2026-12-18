@@ -1,6 +1,6 @@
 // =============================================================================
 // Spatial Distribution Analysis of Bogor City (2004, 2014, 2024) — v2.0 UI
-// Author  : Ridho Gustiawan (https://rdhgstwn.vercel.app | https://github.com/rdhgstwn)
+// Author  : Ridho Gustiawan (https://rdhgstwn.my.id | https://github.com/rdhgstwn)
 // Journal : Jurnal Penelitian Geografi (JPG), Vol. 13, No. 2, pp. 187-206 (2025)
 // DOI     : https://doi.org/10.23960/jpg.v13.i2.33610
 // License : MIT
@@ -623,7 +623,7 @@ var authorRow = ui.Panel([
       margin: '0 8px 0 0',
       backgroundColor: '#00000000'
     },
-    'https://rdhgstwn.vercel.app'
+    'https://rdhgstwn.my.id'
   ),
   ui.Label(
     'DOI Paper',
